@@ -636,6 +636,7 @@ function renderOverview(){
   const prods=getProdMapped();
   const numP=[...new Set(prods.map(r=>r.produto))].length;
   const ticket=numP?totRec/numP:0;
+  const totItens=prods.reduce((a,r)=>a+r.qty,0);
 
   document.getElementById('kpi-overview').innerHTML=`
     <div class="kpi k-total"><div class="kpi-lbl">Receita Total</div><div class="kpi-val">${fmt(totRec)}</div><div class="kpi-sub">${numP} produtos únicos</div></div>
@@ -644,7 +645,8 @@ function renderOverview(){
     <div class="kpi k-meli"><div class="kpi-lbl">Mercado Livre</div><div class="kpi-val">${fmt(byC.meli.rec)}</div><div class="kpi-sub">${totRec?Math.round(byC.meli.rec/totRec*100):0}% · ${byC.meli.qty.toLocaleString('pt-BR')} un.</div></div>
     <div class="kpi k-adega"><div class="kpi-lbl">Adega Online</div><div class="kpi-val">${fmt(byC.adega.rec)}</div><div class="kpi-sub">${totRec?Math.round(byC.adega.rec/totRec*100):0}% · ${byC.adega.qty.toLocaleString('pt-BR')} un.</div></div>
     <div class="kpi k-yellow"><div class="kpi-lbl">Ticket Médio</div><div class="kpi-val">${fmt(ticket)}</div><div class="kpi-sub">por produto único</div></div>
-    <div class="kpi k-blue"><div class="kpi-lbl">Unidades</div><div class="kpi-val">${totQty.toLocaleString('pt-BR')}</div></div>
+    <div class="kpi k-blue"><div class="kpi-lbl">SKUs vendidos</div><div class="kpi-val">${totQty.toLocaleString('pt-BR')}</div><div class="kpi-sub">kit conta como 1</div></div>
+    <div class="kpi k-blue"><div class="kpi-lbl">Itens unitários vendidos</div><div class="kpi-val">${totItens.toLocaleString('pt-BR')}</div><div class="kpi-sub">kit aberto em unidades</div></div>
   `;
 
   const meses=[...new Set(ts.map(r=>r.mes))].sort();
